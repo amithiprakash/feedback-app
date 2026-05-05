@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback App</title>
+</head>
+<body>
+
+  <h2>Feedback Form</h2>
+
+  <input id="name" placeholder="Enter your name"><br><br>
+  <input id="msg" placeholder="Enter your message"><br><br>
+
+  <button onclick="submitData()">Submit</button>
+
+  <!-- Supabase Script -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+  <script>
+    // 🔴 IMPORTANT: replace with your values
+    const supabaseUrl = "https://ieftypmzmjnrekxofsat.supabase.co";
+    const supabaseKey = "sb_publishable_cukM0OO9_GRC07vk6ZJLXg_J39-OsIy";
+
+    // Create client
+    const { createClient } = supabase;
+    const supabaseClient = createClient(supabaseUrl, supabaseKey);
+
+    // Function to insert data
+    async function submitData() {
+      const name = document.getElementById("name").value;
+      const msg = document.getElementById("msg").value;
+
+      console.log("Sending:", name, msg);
+
+      const { data, error } = await supabaseClient
+        .from("feedback")
+        .insert([{ name: name, msg: msg }]);
+
+      if (error) {
+        console.log(error);
+        alert("Error: " + error.message);
+      } else {
+        alert("Data saved successfully!");
+      }
+    }
+  </script>
+
+</body>
+</html>
